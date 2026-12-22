@@ -40,10 +40,7 @@ May also work on other Motorola models with a Goodix sensor, give it a try and l
 
 Symptoms on the GSI:
 
-- Panel HBM works while touching the sensor (the module turns it on).
-- Unlocking with an already-enrolled fingerprint works.
-- When adding a new fingerprint, the enrollment screen stays at **0 %** and the
-  HAL captures no image.
+- When adding a new fingerprint, the enrollment screen stays at **0 %**.
 - Logcat shows no call to the HAL's `onPointerDownWithContext` during
   enrollment.
 - `IMotoFingerPrint.sendFodEvent` and `sendCommand` reach the HAL but **do not
