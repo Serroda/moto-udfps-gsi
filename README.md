@@ -1,7 +1,8 @@
 # Moto UDFPS GSI
 
-LSPosed/Vector module for the **Motorola Edge 60 Fusion ("scout")** running a
-crDroid 12.12 GSI (Android 16) with the original Motorola `vendor` partition.
+LSPosed/Vector module for **Motorola** running a GSI (Android 16/17) with the original Motorola `vendor` partition.
+
+
 
 The module does three things:
 
@@ -25,6 +26,15 @@ Vector 2.2 or newer and no longer uses the legacy `de.robv.android.xposed`
 classes.
 
 ---
+
+## 0. Tested devices
+
+- scout (Motorola edge 60 fusion)
+- malmo (Motorola G85)
+- nice (Motorola G86)
+
+May also work on other Motorola models with a Goodix sensor, give it a try and let me know.
+
 
 ## 1. The problem
 
@@ -265,8 +275,8 @@ adb shell dumpsys fingerprint
 ## 4. Requirements
 
 - Tested with Motorola Edge 60 Fusion `scout` but you can try with other modern Motorola devices.
-- GSI/prebuilt Android 16 (tested with crDroid 12.12) with the Motorola
-  `vendor` partition **intact**, [crDroid Doze-off](https://github.com/Doze-off/crdroid_gsi_treble).
+- GSI/prebuilt Android 16/17 (tested with crDroid 12.12 and infinity x 4.3) with the Motorola
+  `vendor` partition **intact**.
 - Root (KernelSU/Magisk) and **Vector 2.2 or newer**. Vector 2.2 is the first
   stable release that implements **libxposed API 102**, which this module
   targets (`module.prop`). The original LSPosed 1.9.x and Vector 2.0/2.1 do not
@@ -631,10 +641,6 @@ active; turning the screen off and on usually recovers the panel.
 
 ## 10. Limitations
 
-- **Tested on one specific device**: Motorola Edge 60 Fusion `scout`, crDroid
-  12.12 GSI (Android 16), stock Motorola vendor, Vector 2.2 (versionCode 3080).
-  Other vendors/versions may change signatures, offsets, or the
-  `halHandlesDisplayTouches` flag.
 - **Requires root and Vector 2.2+**. It cannot be installed on a GSI without
   root, and it does not load on frameworks that lack libxposed API 102 support.
 - **Not for the stock ROM**: it would duplicate HBM and FOD events.
